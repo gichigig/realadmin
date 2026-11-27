@@ -152,7 +152,7 @@ interface AuthContextType {
   fetchPasskeyOptions: (challengeId: string, challengeToken: string) => Promise<any>;
   verifyPasskeyLogin: (challengeId: string, challengeToken: string, credential: any) => Promise<void>;
   register: (data: RegisterData) => Promise<void>;
-  loginWithGoogleIdToken: (idToken: string, clientType?: string, forceLogin?: boolean) => Promise<{ status: "AUTHENTICATED" | "MFA_REQUIRED"; challenge?: MfaChallenge }>;
+  loginWithGoogleIdToken: (idToken: string, clientType?: string, forceLogin?: boolean) => Promise<{ status: "AUTHENTICATED" | "MFA_REQUIRED"; challenge?: MfaChallenge; auth?: AuthResponse }>;
   exchangeBluvberryCode: (code: string, redirectUri: string, clientType?: string) => Promise<void>;
   logout: () => void;
   updateUser: (userData: Partial<User>) => void;
@@ -391,7 +391,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     idToken: string,
     clientType = "REALADMIN",
     forceLogin = false
-  ): Promise<{ status: "AUTHENTICATED" | "MFA_REQUIRED"; challenge?: MfaChallenge }> => {
+  ): Promise<{ status: "AUTHENTICATED" | "MFA_REQUIRED"; challenge?: MfaChallenge; auth?: AuthResponse }> => {
     const response = await appCheckFetch(`${API_BASE_URL}/auth/google`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -424,7 +424,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const authPayload: AuthResponse = data.auth ? data.auth : data;
     applyAuthResponse(authPayload);
-    return { status: "AUTHENTICATED" };
+    return { status: "AUTHENTICATED", auth: authPayload };
   };
 
   const exchangeBluvberryCode = async (

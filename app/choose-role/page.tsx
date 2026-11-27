@@ -17,10 +17,23 @@ function ChooseRoleForm() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState(SERVICE_CATEGORIES[0]);
 
-  // If we are definitely not authenticated and not loading, and we don't have an email param from signup
-  // we should probably redirect to login. But we'll wait for user action just in case.
+  // If user already has a primary role, send them directly to their workspace
   useEffect(() => {
-    if (!isLoading && !isAuthenticated && !emailParam) {
+    if (user?.primaryRole) {
+      if (source === "dwelly") {
+        router.push("/return-to-app");
+      } else if (redirect) {
+        router.push(redirect);
+      } else {
+        router.push(user.primaryRole === "services" ? "/services" : (user.primaryRole === "helper" ? "/helper" : "/"));
+      }
+    }
+  }, [user, source, redirect, router]);
+
+  // Only redirect to login if we have no token in localStorage, not loading, not authenticated, and no email param
+  useEffect(() => {
+    const hasLocalToken = typeof window !== "undefined" && Boolean(localStorage.getItem("token"));
+    if (!isLoading && !isAuthenticated && !hasLocalToken && !emailParam) {
       router.push(redirect ? `/login?redirect=${encodeURIComponent(redirect)}` : "/login");
     }
   }, [isLoading, isAuthenticated, emailParam, router, redirect]);

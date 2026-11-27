@@ -118,8 +118,19 @@ function SignupForm() {
     setGoogleLoading(true);
     setError("");
     try {
-      await loginWithGoogleIdToken(credentialResponse.credential, "REALADMIN");
-      router.push(`/choose-role?email=${encodeURIComponent(formData.email)}${redirect ? `&redirect=${encodeURIComponent(redirect)}` : ""}${source ? `&source=${encodeURIComponent(source)}` : ""}`);
+      const result = await loginWithGoogleIdToken(credentialResponse.credential, "REALADMIN");
+      const authedEmail = result.auth?.email || formData.email;
+      if (result.auth?.primaryRole) {
+        if (source === "dwelly") {
+          router.push("/return-to-app");
+        } else if (redirect) {
+          router.push(redirect);
+        } else {
+          router.push(result.auth.primaryRole === "services" ? "/services" : (result.auth.primaryRole === "helper" ? "/helper" : "/"));
+        }
+      } else {
+        router.push(`/choose-role?email=${encodeURIComponent(authedEmail)}${redirect ? `&redirect=${encodeURIComponent(redirect)}` : ""}${source ? `&source=${encodeURIComponent(source)}` : ""}`);
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Google sign-up failed");
     } finally {

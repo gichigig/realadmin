@@ -3,8 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "standalone",
   compiler: {
-    // Console logs enabled for debugging
-    removeConsole: false,
+    // Remove console logs in production
+    removeConsole: process.env.NODE_ENV === "production",
   },
   async headers() {
     return [];

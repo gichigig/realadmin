@@ -4,9 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
-import { 
-  HomeIcon, 
-  BuildingOfficeIcon, 
+import {
+  HomeIcon,
+  BuildingOfficeIcon,
   PlusCircleIcon,
   ChartBarIcon,
   Cog6ToothIcon,
@@ -161,14 +161,14 @@ export default function Sidebar({ isOpen, isCollapsed, onClose, onToggleCollapse
     <>
       {/* Mobile overlay */}
       {isOpen && (
-        <div 
+        <div
           className="fixed inset-0 bg-black/50 z-40 lg:hidden"
           onClick={onClose}
         />
       )}
 
       {/* Sidebar */}
-      <div 
+      <div
         className={`
           fixed inset-y-0 left-0 z-50
           flex flex-col bg-gray-900 text-white
@@ -207,34 +207,31 @@ export default function Sidebar({ isOpen, isCollapsed, onClose, onToggleCollapse
               <div className="bg-gray-800 p-1 rounded-lg flex text-xs">
                 <button
                   onClick={() => { handleWorkspaceChange("landlord"); router.push("/"); }}
-                  className={`flex-1 py-1.5 px-1 rounded-md font-medium transition-colors truncate ${
-                    workspace === "landlord" ? "bg-blue-600 text-white shadow-sm" : "text-gray-400 hover:text-white"
-                  }`}
+                  className={`flex-1 py-1.5 px-1 rounded-md font-medium transition-colors truncate ${workspace === "landlord" ? "bg-blue-600 text-white shadow-sm" : "text-gray-400 hover:text-white"
+                    }`}
                 >
                   Landlord
                 </button>
                 <button
                   onClick={() => { handleWorkspaceChange("helper"); router.push("/helper"); }}
-                  className={`flex-1 py-1.5 px-1 rounded-md font-medium transition-colors truncate ${
-                    workspace === "helper" ? "bg-purple-600 text-white shadow-sm" : "text-gray-400 hover:text-white"
-                  }`}
+                  className={`flex-1 py-1.5 px-1 rounded-md font-medium transition-colors truncate ${workspace === "helper" ? "bg-purple-600 text-white shadow-sm" : "text-gray-400 hover:text-white"
+                    }`}
                 >
                   Helper
                 </button>
                 <button
                   onClick={() => { handleWorkspaceChange("services"); router.push("/services"); }}
-                  className={`flex-1 py-1.5 px-1 rounded-md font-medium transition-colors truncate ${
-                    workspace === "services" ? "bg-emerald-600 text-white shadow-sm" : "text-gray-400 hover:text-white"
-                  }`}
+                  className={`flex-1 py-1.5 px-1 rounded-md font-medium transition-colors truncate ${workspace === "services" ? "bg-emerald-600 text-white shadow-sm" : "text-gray-400 hover:text-white"
+                    }`}
                 >
                   Services
                 </button>
               </div>
             ) : (
               <div className="bg-gray-800/80 border border-gray-700/50 p-2 rounded-lg flex items-center justify-center text-xs font-semibold text-gray-200">
-                {workspace === "services" && <span className="text-emerald-400 flex items-center gap-1.5">⚡ Services Portal</span>}
-                {workspace === "helper" && <span className="text-purple-400 flex items-center gap-1.5">🛠️ Helper Portal</span>}
-                {workspace === "landlord" && <span className="text-blue-400 flex items-center gap-1.5">🏠 Landlord Portal</span>}
+                {workspace === "services" && <span className="text-emerald-400 flex items-center gap-1.5"> Services Portal</span>}
+                {workspace === "helper" && <span className="text-purple-400 flex items-center gap-1.5"> Helper Portal</span>}
+                {workspace === "landlord" && <span className="text-blue-400 flex items-center gap-1.5"> Landlord Portal</span>}
               </div>
             )}
           </div>
@@ -243,7 +240,7 @@ export default function Sidebar({ isOpen, isCollapsed, onClose, onToggleCollapse
         {/* Navigation */}
         <nav className="flex-1 px-3 py-6 space-y-2 overflow-y-auto">
           {navItems.filter(item => !superAdminNavigation.includes(item)).map((item) => {
-            const isActive = pathname === item.href || 
+            const isActive = pathname === item.href ||
               (item.href !== "/" && pathname.startsWith(item.href) && !pathname.startsWith("/super-admin"));
             return (
               <Link
@@ -251,11 +248,10 @@ export default function Sidebar({ isOpen, isCollapsed, onClose, onToggleCollapse
                 href={item.href}
                 prefetch
                 onClick={handleNavClick}
-                className={`flex items-center px-3 py-3 text-sm font-medium rounded-lg transition-colors ${
-                  isActive
-                    ? "bg-blue-600 text-white"
-                    : "text-gray-300 hover:bg-gray-800 hover:text-white"
-                } ${effectiveCollapsed ? "justify-center" : ""}`}
+                className={`flex items-center px-3 py-3 text-sm font-medium rounded-lg transition-colors ${isActive
+                  ? "bg-blue-600 text-white"
+                  : "text-gray-300 hover:bg-gray-800 hover:text-white"
+                  } ${effectiveCollapsed ? "justify-center" : ""}`}
                 title={effectiveCollapsed ? item.name : undefined}
               >
                 <item.icon className={`w-5 h-5 ${effectiveCollapsed ? "" : "mr-3"}`} />
@@ -278,7 +274,7 @@ export default function Sidebar({ isOpen, isCollapsed, onClose, onToggleCollapse
               )}
               {effectiveCollapsed && <div className="border-t border-gray-700 my-2" />}
               {superAdminNavigation.map((item) => {
-                const isActive = pathname === item.href || 
+                const isActive = pathname === item.href ||
                   (item.href !== "/super-admin" && pathname.startsWith(item.href));
                 return (
                   <Link
@@ -286,11 +282,10 @@ export default function Sidebar({ isOpen, isCollapsed, onClose, onToggleCollapse
                     href={item.href}
                     prefetch
                     onClick={handleNavClick}
-                    className={`flex items-center px-3 py-3 text-sm font-medium rounded-lg transition-colors ${
-                      isActive
-                        ? "bg-amber-600 text-white"
-                        : "text-amber-300 hover:bg-gray-800 hover:text-amber-200"
-                    } ${effectiveCollapsed ? "justify-center" : ""}`}
+                    className={`flex items-center px-3 py-3 text-sm font-medium rounded-lg transition-colors ${isActive
+                      ? "bg-amber-600 text-white"
+                      : "text-amber-300 hover:bg-gray-800 hover:text-amber-200"
+                      } ${effectiveCollapsed ? "justify-center" : ""}`}
                     title={effectiveCollapsed ? item.name : undefined}
                   >
                     <item.icon className={`w-5 h-5 ${effectiveCollapsed ? "" : "mr-3"}`} />

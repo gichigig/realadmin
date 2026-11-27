@@ -21,7 +21,11 @@ const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://ishinadwelly.com/ap
 import ReCAPTCHA from "react-google-recaptcha";
 
 // NextJS Environment variables
-const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "YOUR_SITE_KEY";
+const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "";
+const IS_RECAPTCHA_CONFIGURED =
+  Boolean(RECAPTCHA_SITE_KEY) &&
+  RECAPTCHA_SITE_KEY !== "YOUR_SITE_KEY" &&
+  RECAPTCHA_SITE_KEY !== "6LfBkIUtAAAAAJmOhZvzzS1AMFlWE6wepC8uREGV";
 
 interface ScanResult {
   text: string;
@@ -415,7 +419,7 @@ export default function IDScanner() {
       return;
     }
 
-    if (!recaptchaToken) {
+    if (IS_RECAPTCHA_CONFIGURED && !recaptchaToken) {
       setError("Please complete the reCAPTCHA verification.");
       return;
     }
@@ -508,7 +512,7 @@ export default function IDScanner() {
             <h3 className="font-semibold text-amber-800">Scan Only - No Search Available</h3>
             <p className="text-amber-700 text-sm mt-1">
               This web scanner is designed for uploading and scanning images of lost IDs only.
-              To search for lost IDs in our database, please download the FindMyID mobile app.
+              To search for lost IDs in our database, please download the IshinaDwelly mobile app.
             </p>
             <a
               href="/download"
@@ -917,15 +921,17 @@ export default function IDScanner() {
                           />
                         </div>
                         
-                        <div className="flex justify-center my-4">
-                          <ReCAPTCHA
-                            sitekey={RECAPTCHA_SITE_KEY}
-                            onChange={(token) => {
-                              setRecaptchaToken(token);
-                              if (token) setError(null);
-                            }}
-                          />
-                        </div>
+                        {IS_RECAPTCHA_CONFIGURED && (
+                          <div className="flex justify-center my-4">
+                            <ReCAPTCHA
+                              sitekey={RECAPTCHA_SITE_KEY}
+                              onChange={(token) => {
+                                setRecaptchaToken(token);
+                                if (token) setError(null);
+                              }}
+                            />
+                          </div>
+                        )}
                         
                         <button
                           onClick={uploadFoundId}
